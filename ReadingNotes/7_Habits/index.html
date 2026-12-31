@@ -14,6 +14,7 @@
     };
   </script>
   <script src="../../nav-top.js"></script>
+  <script src="../de_audio.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
@@ -95,9 +96,10 @@
     .p-en { font-family: var(--en-font); font-size: 1.22rem; line-height: 1.65; }
     .p-zh { font-family: var(--zh-font); font-size: 1.2rem; line-height: 1.85; margin-top: 12px; }
     .p-en + .p-zh { padding-top: 12px; border-top: 1px dashed var(--line); }
+    .p-de { font-family: var(--en-font); font-size: 1.05rem; line-height: 1.6; color: var(--then); margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); hyphens: auto; }
     .p-src { margin-top: 12px; color: var(--muted); font-size: 12px; }
-    body.lang-en .p-zh, body.lang-zh .p-en { display: none; }
-    body.lang-zh .p-zh { margin-top: 0; padding-top: 0; border-top: 0; }
+    body.lang-en .p-zh, body.lang-en .p-de, body.lang-zh .p-en, body.lang-zh .p-de, body.lang-de .p-en, body.lang-de .p-zh { display: none; }
+    body.lang-zh .p-zh, body.lang-de .p-de { margin-top: 0; padding-top: 0; border-top: 0; }
 
     .margin { border-left: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 70%, var(--bg)); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
     .thought { border-radius: 10px; padding: 10px 12px; font-family: var(--zh-font); font-size: 1.05rem; line-height: 1.75; }
@@ -145,6 +147,10 @@
     .s-body { width: min(88vw, 1300px); text-align: center; }
     .s-en { font-family: var(--en-font); line-height: 1.45; }
     .s-zh { font-family: var(--zh-font); line-height: 1.7; color: var(--text); margin-top: 0.9em; padding-top: 0.9em; border-top: 1px solid var(--line); }
+    .s-de { font-family: var(--en-font); line-height: 1.45; color: var(--then); margin-top: 0.8em; padding-top: 0.8em; border-top: 1px dashed var(--line); }
+    .s-pairs .pd { font-family: var(--en-font); line-height: 1.35; color: var(--then); }
+    #sPlay .de-play { background: var(--line); }
+    #sPlay .de-play.on { background: var(--then); }
     .s-pairs { margin: 0 auto; border-collapse: collapse; text-align: left; }
     .s-pairs td { padding: 0.18em 0.6em; vertical-align: baseline; border-bottom: 1px solid var(--line); }
     .s-pairs tr:first-child td { border-bottom-width: 2px; font-weight: 600; }
@@ -178,7 +184,7 @@
     <div class="bar" id="bar">
       <div class="chapters" id="chapters"></div>
       <div class="seg" id="lang">
-        <button data-l="both">中英</button><button data-l="en">EN</button><button data-l="zh">中</button>
+        <button data-l="both">全部</button><button data-l="en">EN</button><button data-l="zh">中</button><button data-l="de">DE</button>
       </div>
       <button class="present-btn" id="presentBtn" title="Full-screen slides for reading aloud 全屏朗读">▶ 朗读</button>
     </div>
@@ -192,8 +198,8 @@
   </div>
 
   <div id="present">
-    <div class="s-top"><span id="sCount"></span><button id="sExit" title="Exit 退出 (Esc)">✕</button></div>
-    <div class="s-body"><div class="s-en" id="sEn"></div><div class="s-zh" id="sZh"></div></div>
+    <div class="s-top"><span id="sCount"></span><span id="sBtns"><span id="sPlay"></span> <button id="sExit" title="Exit 退出 (Esc)">✕</button></span></div>
+    <div class="s-body"><div class="s-en" id="sEn"></div><div class="s-zh" id="sZh"></div><div class="s-de" id="sDe" lang="de"></div></div>
     <div class="s-hint" id="sHint">Tap right / left for next / previous · 点右边下一句，左边上一句 · Esc 退出</div>
   </div>
 
@@ -231,6 +237,7 @@
             <span class="num" data-start="${ch.id}|${idx - 1}" title="从这句开始朗读 · Present from here">${ch.zh.split(" · ")[0]} · ${idx}</span>
             ${n.en ? `<div class="p-en">${lines(n.en)}</div>` : ""}
             ${n.zh ? `<div class="p-zh">${lines(n.zh)}</div>` : ""}
+            ${n.de ? `<div class="p-de" lang="de">${lines(n.de)}${deAudio.button(n.de)}</div>` : ""}
             ${n.zhBy === "self" ? `<div class="p-src">中文为自译 · my own translation</div>` : n.ref ? `<div class="p-src">${esc(n.ref)}</div>` : ""}
           </div>
           <aside class="margin">
@@ -247,6 +254,7 @@
     }
 
     function render() {
+      deAudio.stop();
       const r = route();
       const withNotes = chapters.filter((c) => c.notes.length);
       document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.id === r.id));
@@ -310,11 +318,11 @@
     }
     function closePresent() {
       if (!pres.classList.contains("open")) return;
-      pres.classList.remove("open");
+      pres.classList.remove("open"); deAudio.stop();
       if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
     }
-    // biggest font that keeps the whole passage on screen; Chinese is ~60% of the English size
+    // biggest font that keeps the whole passage on screen; Chinese is ~60% of the English size, German ~50%
     function fitSlide() {
       const body = $(".s-body"), pairs = body.querySelector(".s-pairs");
       const maxH = innerHeight * 0.8, maxW = body.clientWidth;
@@ -323,27 +331,32 @@
         if (pairs) {
           pairs.querySelectorAll(".pe").forEach((el) => (el.style.fontSize = size + "px"));
           pairs.querySelectorAll(".pz").forEach((el) => (el.style.fontSize = Math.max(16, size * 0.75) + "px"));
+          pairs.querySelectorAll(".pd").forEach((el) => (el.style.fontSize = Math.max(15, size * 0.75) + "px"));
         } else {
           $("#sEn").style.fontSize = size + "px";
           $("#sZh").style.fontSize = Math.max(16, size * 0.6) + "px";
+          $("#sDe").style.fontSize = Math.max(15, size * 0.5) + "px";
         }
         size -= 2;
       } while ((body.scrollHeight > maxH || body.scrollWidth > maxW + 1) && size > 16);
     }
     function showSlide() {
       const { n, ch } = deck[si];
-      const enL = (n.en || "").split("\n"), zhL = (n.zh || "").split("\n");
+      const enL = (n.en || "").split("\n"), zhL = (n.zh || "").split("\n"), deL = (n.de || "").split("\n");
+      deAudio.stop(); $("#sPlay").innerHTML = deAudio.button(n.de);
       const old = $(".s-pairs"); if (old) old.remove();
       if (enL.length > 3 && enL.length === zhL.length) {
-        // a list: each English line with its Chinese beside it, so it fits at a readable size
-        $("#sEn").style.display = $("#sZh").style.display = "none";
+        // a list: each English line with its Chinese and German beside it, so it fits at a readable size
+        $("#sEn").style.display = $("#sZh").style.display = $("#sDe").style.display = "none";
         $(".s-body").insertAdjacentHTML("beforeend",
-          `<table class="s-pairs">${enL.map((e, i) => `<tr><td class="pe">${esc(e)}</td><td class="pz">${esc(zhL[i])}</td></tr>`).join("")}</table>`);
+          `<table class="s-pairs">${enL.map((e, i) => `<tr><td class="pe">${esc(e)}</td><td class="pz">${esc(zhL[i])}</td>${deL.length === enL.length ? `<td class="pd" lang="de">${esc(deL[i])}</td>` : ""}</tr>`).join("")}</table>`);
       } else {
         $("#sEn").style.display = "";
         $("#sEn").innerHTML = lines(n.en);
         $("#sZh").innerHTML = lines(n.zh);
         $("#sZh").style.display = n.zh ? "" : "none";
+        $("#sDe").innerHTML = lines(n.de);
+        $("#sDe").style.display = n.de ? "" : "none";
       }
       $("#sCount").textContent = `${ch.zh}  ·  ${si + 1} / ${deck.length}`;
       fitSlide();
@@ -369,7 +382,7 @@
     $("#sExit").addEventListener("click", (e) => { e.stopPropagation(); closePresent(); });
     pres.addEventListener("pointerdown", (e) => { downX = e.clientX; });
     pres.addEventListener("pointerup", (e) => {
-      if (downX === null || e.target.closest("#sExit")) { downX = null; return; }
+      if (downX === null || e.target.closest("#sBtns")) { downX = null; return; }
       const dx = e.clientX - downX; downX = null;
       if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);          // swipe
       else step(e.clientX > innerWidth / 3 ? 1 : -1);         // tap: left third = back, rest = next
@@ -385,9 +398,9 @@
     document.addEventListener("webkitfullscreenchange", onFs);
     window.addEventListener("resize", () => { if (pres.classList.contains("open")) fitSlide(); });
 
-    // language: 中英 / EN / 中 (remembered)
+    // language: all three / EN / 中 / DE (remembered)
     function setLang(l) {
-      document.body.classList.remove("lang-both", "lang-en", "lang-zh");
+      document.body.classList.remove("lang-both", "lang-en", "lang-zh", "lang-de");
       document.body.classList.add("lang-" + l);
       document.querySelectorAll("#lang button").forEach((b) => b.classList.toggle("on", b.dataset.l === l));
       store.set("7h-lang", l);

@@ -13,6 +13,7 @@
       };
     </script>
     <script src="../nav-top.js"></script>
+    <script src="de_audio.js"></script>
     <title id="maintitle">Bilingual Reading</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,17 +97,35 @@
         width: 50%;
       }
 
-      tbody tr:nth-child(odd) td.col-zh {
+      /* one <tbody> per passage: the zh | en pair, then German across both columns */
+      tbody:nth-of-type(odd) td.col-zh {
         background: #fdf6ed;
       }
-      tbody tr:nth-child(even) td.col-zh {
+      tbody:nth-of-type(even) td.col-zh {
         background: #faf0e2;
       }
-      tbody tr:nth-child(odd) td.col-en {
+      tbody:nth-of-type(odd) td.col-en {
         background: #f5f0e8;
       }
-      tbody tr:nth-child(even) td.col-en {
+      tbody:nth-of-type(even) td.col-en {
         background: #ede8de;
+      }
+      tbody tr.has-de td {
+        border-bottom: 0;
+      }
+      tbody td.col-de {
+        padding: 2.5mm 5mm 3.5mm;
+        background: #fffdf8;
+        border-top: 1px dashed #d4c4a8;
+        border-bottom: 1.5px solid #a0784a;
+        font-family: "Book Antiqua", serif;
+        font-size: 12pt;
+        line-height: 1.6;
+        color: #7a4d10;
+        hyphens: auto;
+      }
+      tr {
+        break-inside: avoid;
       }
 
       tbody td {
@@ -182,14 +201,13 @@
   <body>
     <div class="page-wrapper">
       <div class="title-block" id="title-block"></div>
-      <table class="bilingual">
+      <table class="bilingual" id="table">
         <thead>
           <tr>
             <th class="col-zh">中 文</th>
             <th class="col-en">English</th>
           </tr>
         </thead>
-        <tbody id="table-body"></tbody>
       </table>
       <div class="footer" id="footer-text"></div>
     </div>
@@ -240,17 +258,19 @@
             .filter((p) => p.en || p.cn)
             .map(
               (p) =>
-                `<tr><td class="col-zh">${p.cn}</td><td class="col-en">${p.en}</td></tr>`,
+                `<tbody><tr class="${p.de ? "has-de" : ""}"><td class="col-zh">${p.cn}</td><td class="col-en">${p.en}</td></tr>` +
+                (p.de ? `<tr><td class="col-de" colspan="2" lang="de">${p.de}${deAudio.button(p.de)}</td></tr>` : "") +
+                `</tbody>`,
             )
             .join("\n");
 
-          document.getElementById("table-body").innerHTML = rows;
+          document.getElementById("table").insertAdjacentHTML("beforeend", rows);
           document.getElementById("footer-text").textContent =
             mainData.title + " · " + mainData.subtitle;
         } catch (error) {
           console.error("Initialization error:", error);
-          document.getElementById("table-body").innerHTML =
-            '<tr><td colspan="2">Error loading data. Please try again later.</td></tr>';
+          document.getElementById("table").insertAdjacentHTML("beforeend",
+            '<tbody><tr><td colspan="2">Error loading data. Please try again later.</td></tr></tbody>');
         }
       }
 

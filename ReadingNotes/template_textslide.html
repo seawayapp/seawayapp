@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="../../nav-top.js"></script>
+    <script src="de_audio.js"></script>
     <title id="maintitle"></title>
     <style>
         body {
@@ -12,6 +13,7 @@
             display: flex;
             flex-direction: column;
             height: 100dvh;
+            box-sizing: border-box; /* the top bar's padding counts, so the footer buttons stay on screen */
             margin: 0;
             background-color: #f8f9fa;
         }
@@ -115,6 +117,27 @@
             line-height: 1.3;
         }
 
+        /* German: third line under the English and Chinese */
+        .german {
+            font-size: 26px;
+            color: #8a5a14;
+            line-height: 1.35;
+            margin-bottom: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #dadce0;
+            hyphens: auto;
+        }
+        .german[hidden], body.no-de .german { display: none; }
+        .german.fit-m { font-size: 24px; }
+        .german.fit-l { font-size: 21px; line-height: 1.45; }
+        .german.fit-xl { font-size: 19px; line-height: 1.45; }
+        .de-toggle {
+            position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+            padding: 8px 12px; border: 2px solid #fff; border-radius: 5px; background: transparent; color: #fff;
+            font-weight: bold; font-size: 14px; line-height: 1; cursor: pointer; opacity: .75;
+        }
+        body:not(.no-de) .de-toggle { background: #fff; color: #8a5a14; opacity: 1; }
+
         footer {
             background-color: #f8f9fa;
             padding: 12px 15px;
@@ -200,6 +223,10 @@
             .chinese.fit-xl { font-size: 16px; }
             .chinese.fit-m { font-size: 20px; }
             .chinese.fit-l { font-size: 18px; }
+            .german { font-size: 19px; margin-bottom: 8px; padding-top: 10px; }
+            .german.fit-m { font-size: 18px; }
+            .german.fit-l { font-size: 17px; }
+            .german.fit-xl { font-size: 15px; }
             h1 {
                 font-size: 1em;
                 padding: 0 70px;
@@ -254,12 +281,14 @@
     <header>
         <button class="back-btn" onclick="history.back()">← Back</button>
         <h1 id="slide-title">Slide Viewer</h1>
+        <button class="de-toggle" id="de-toggle" title="Show / hide German · 显示/隐藏德语">DE</button>
     </header>
 
     <div class="content">
         <div class="slide-card">
             <div class="english" id="english-text"></div>
             <div class="chinese" id="chinese-text"></div>
+            <div class="german" id="german-text" lang="de"></div>
             <div class="slide-words" id="slide-words" hidden></div>
             <button class="speak-btn" id="speak-btn" title="Read aloud" hidden>🔊</button>
             <div class="slide-tags" id="slide-tags"></div>
@@ -288,6 +317,7 @@
         let currentSlide = 0;
         const englishText = document.getElementById('english-text');
         const chineseText = document.getElementById('chinese-text');
+        const germanText = document.getElementById('german-text');
         const slideTags = document.getElementById('slide-tags');
         const slideTitle = document.getElementById('slide-title');
         const slideCounter = document.getElementById('slide-counter');
@@ -305,6 +335,7 @@
         speakBtn.addEventListener('click', () => {
             if (!window.speechSynthesis) return;
             if (speechSynthesis.speaking) { stopSpeaking(); return; }
+            deAudio.stop();
             const text = sentences[currentSlide].en.replace(/<br\s*\/?>/g, '. ').replace(/<[^>]+>/g, '');
             const u = new SpeechSynthesisUtterance(text);
             u.lang = 'en-GB'; u.rate = 0.9;
@@ -326,6 +357,31 @@
             });
         }
 
+        // Shrink all three languages together until the slide fits without scrolling (never below readable sizes)
+        const contentBox = document.querySelector('.content');
+        const fitParts = [[englishText, 18], [chineseText, 16], [germanText, 15]];
+        function fitSlide() {
+            fitParts.forEach(([el]) => (el.style.fontSize = el.style.marginBottom = ''));
+            const base = fitParts.map(([el]) => { const c = getComputedStyle(el); return [parseFloat(c.fontSize), parseFloat(c.marginBottom)]; });
+            for (let k = 0.95; k > 0.25 && contentBox.scrollHeight > contentBox.clientHeight + 1; k -= 0.05) {
+                fitParts.forEach(([el, min], i) => {
+                    el.style.fontSize = Math.max(Math.min(min, base[i][0]), base[i][0] * k) + 'px';
+                    el.style.marginBottom = Math.max(i ? 8 : 20, base[i][1] * k) + 'px';
+                });
+            }
+        }
+        window.addEventListener('resize', fitSlide);
+
+        // DE button: show / hide the German line (remembered)
+        const deStore = { get() { try { return localStorage.getItem('rn-de'); } catch (e) { return null; } }, set(v) { try { localStorage.setItem('rn-de', v); } catch (e) {} } };
+        document.body.classList.toggle('no-de', deStore.get() === 'off');
+        document.getElementById('de-toggle').addEventListener('click', () => {
+            const off = document.body.classList.toggle('no-de');
+            deStore.set(off ? 'off' : 'on');
+            if (off) deAudio.stop();
+            fitSlide();
+        });
+
         // Update the slide display
         let autofit = false;
         function showSlide(index) {
@@ -338,6 +394,9 @@
 
             englishText.innerHTML = sentences[index].en;
             chineseText.innerHTML = sentences[index].cn;
+            const de = sentences[index].de || '';
+            germanText.innerHTML = de + deAudio.button(de);
+            germanText.hidden = !de;
             const tags = sentences[index].tags || [];
             slideTags.innerHTML = tags.map(t => `<span class="slide-tag">#${t}</span>`).join('');
             slideTags.hidden = !tags.length;
@@ -345,6 +404,7 @@
             slideWords.innerHTML = words.map(w => `<span class="slide-word"><b>${w.w}</b>${w.ipa ? `<i>${w.ipa}</i>` : ' '}${w.cn}</span>`).join('');
             slideWords.hidden = !words.length;
             stopSpeaking();
+            deAudio.stop();
             // autofit: true → longer passages get a smaller font so they fit on one slide
             const len = sentences[index].en.replace(/<[^>]+>/g, '').length;
             englishText.classList.toggle('fit-m', autofit && len > 110 && len <= 220);
@@ -353,10 +413,14 @@
             chineseText.classList.toggle('fit-m', autofit && len > 110 && len <= 220);
             chineseText.classList.toggle('fit-l', autofit && len > 220 && len <= 380);
             chineseText.classList.toggle('fit-xl', autofit && len > 380);
+            germanText.classList.toggle('fit-m', autofit && len > 110 && len <= 220);
+            germanText.classList.toggle('fit-l', autofit && len > 220 && len <= 380);
+            germanText.classList.toggle('fit-xl', autofit && len > 380);
             slideTitle.textContent = `${title} - ${index + 1}`;
             slideCounter.textContent = `${index + 1} of ${sentences.length}`;
             slideSelect.value = index;
             currentSlide = index;
+            fitSlide();
         }
 
         // Event listeners
@@ -503,6 +567,12 @@
                 font-weight: normal;
             }
 
+            .german {
+                font-size: 36px;
+                color: #8a5a14;
+                margin-top: 16px;
+            }
+
             @media print {
                 body {
                     background-color: #f8f9fa !important;
@@ -527,6 +597,7 @@
             <div class="slide-number">第 ${i + 1} 页</div>
             <div class="english">${sentences[i].en}</div>
             <div class="chinese">${sentences[i].cn}</div>
+            ${sentences[i].de && !document.body.classList.contains('no-de') ? `<div class="german">${sentences[i].de}</div>` : ''}
         </div>`;
             }
 

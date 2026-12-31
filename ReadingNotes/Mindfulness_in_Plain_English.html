@@ -13,6 +13,7 @@
       };
     </script>
     <script src="../nav-top.js"></script>
+    <script src="de_audio.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mindfulness in Plain English</title>
     <style>
@@ -75,6 +76,7 @@
       .ch-num { color: var(--accent); font-weight: 700; min-width: 2.2em; flex-shrink: 0; }
       .ch-title { flex: 1; line-height: 1.4; }
       .ch-title .cn { display: block; color: var(--muted); font-size: 0.95em; }
+      .ch-title .de { display: block; color: var(--accent); font-size: 0.9em; }
       .ch-count { color: var(--muted); font-size: 0.82rem; flex-shrink: 0; }
       .chapter[open] .ch-count::after { content: " ▴"; }
       .chapter:not([open]) .ch-count::after { content: " ▾"; }
@@ -83,13 +85,14 @@
       .note { padding: 12px 0 12px 14px; border-left: 3px solid var(--accent-soft); margin: 10px 0; }
       .note .en { font-size: 1.05rem; line-height: 1.6; }
       .note .cn { font-size: 1.02rem; line-height: 1.75; color: #4a463e; margin-top: 4px; }
+      .note .de { font-size: 0.98rem; line-height: 1.6; color: var(--accent); margin-top: 4px; }
       .note .page { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
       .empty { color: var(--muted); font-style: italic; padding: 12px 0 2px; }
 
       /* language modes */
-      body.mode-en .cn { display: none !important; }
-      body.mode-cn .en { display: none !important; }
-      body.mode-en .ch-title .cn { display: none; }
+      body.mode-en .cn, body.mode-en .de,
+      body.mode-cn .en, body.mode-cn .de,
+      body.mode-de .en, body.mode-de .cn { display: none !important; }
 
       .page-footer { text-align: center; margin-top: 30px; color: var(--muted); font-size: 0.85rem; }
 
@@ -114,7 +117,8 @@
         <div class="seg" id="langSeg">
           <button data-m="en">EN</button>
           <button data-m="cn">中文</button>
-          <button data-m="both">EN + 中文</button>
+          <button data-m="de">DE</button>
+          <button data-m="both">All 全部</button>
         </div>
         <button class="btn" id="toggleAll">Expand all 全部展开</button>
       </div>
@@ -126,25 +130,26 @@
 
     <script>
       // ── Notes ──
-      // Add notes to a chapter's `notes` list: { en: "...", cn: "...", page: "p. 12" }  (page is optional, <br> starts a new line)
+      // Add notes to a chapter's `notes` list: { en: "...", cn: "...", de: "...", page: "p. 12" }  (page is optional, <br> starts a new line)
+      // then run make_de_audio.py for the German mp3
       const BOOK = [
-        { no: "1",  en: "Meditation: Why Bother?",          cn: "禅修：何必费心？", notes: [] },
-        { no: "2",  en: "What Meditation Isn't",            cn: "禅修不是什么", notes: [] },
-        { no: "3",  en: "What Meditation Is",               cn: "禅修是什么", notes: [] },
-        { no: "4",  en: "Attitude",                         cn: "态度", notes: [] },
-        { no: "5",  en: "The Practice",                     cn: "修习", notes: [] },
-        { no: "6",  en: "What to Do with Your Body",        cn: "如何安顿身体", notes: [] },
-        { no: "7",  en: "What to Do with Your Mind",        cn: "如何安顿心", notes: [] },
-        { no: "8",  en: "Structuring Your Meditation",      cn: "安排你的禅修", notes: [] },
-        { no: "9",  en: "Set-Up Exercises",                 cn: "预备练习", notes: [] },
-        { no: "10", en: "Dealing with Problems",            cn: "处理问题", notes: [] },
-        { no: "11", en: "Dealing with Distractions I",      cn: "处理分心（一）", notes: [] },
-        { no: "12", en: "Dealing with Distractions II",     cn: "处理分心（二）", notes: [] },
-        { no: "13", en: "Mindfulness (Sati)",               cn: "正念（Sati）", notes: [] },
-        { no: "14", en: "Mindfulness versus Concentration", cn: "正念与专注", notes: [] },
-        { no: "15", en: "Meditation in Everyday Life",      cn: "日常生活中的禅修", notes: [] },
-        { no: "16", en: "What's in It for You",             cn: "你能得到什么", notes: [] },
-        { no: "★",  en: "Afterword: The Power of Loving-Friendliness", cn: "后记：慈爱的力量", notes: [] },
+        { no: "1",  en: "Meditation: Why Bother?",          cn: "禅修：何必费心？", de: "Meditation: Wozu die Mühe?", notes: [] },
+        { no: "2",  en: "What Meditation Isn't",            cn: "禅修不是什么", de: "Was Meditation nicht ist", notes: [] },
+        { no: "3",  en: "What Meditation Is",               cn: "禅修是什么", de: "Was Meditation ist", notes: [] },
+        { no: "4",  en: "Attitude",                         cn: "态度", de: "Die innere Haltung", notes: [] },
+        { no: "5",  en: "The Practice",                     cn: "修习", de: "Die Übung", notes: [] },
+        { no: "6",  en: "What to Do with Your Body",        cn: "如何安顿身体", de: "Was du mit deinem Körper machst", notes: [] },
+        { no: "7",  en: "What to Do with Your Mind",        cn: "如何安顿心", de: "Was du mit deinem Geist machst", notes: [] },
+        { no: "8",  en: "Structuring Your Meditation",      cn: "安排你的禅修", de: "Deine Meditation gestalten", notes: [] },
+        { no: "9",  en: "Set-Up Exercises",                 cn: "预备练习", de: "Vorbereitende Übungen", notes: [] },
+        { no: "10", en: "Dealing with Problems",            cn: "处理问题", de: "Umgang mit Problemen", notes: [] },
+        { no: "11", en: "Dealing with Distractions I",      cn: "处理分心（一）", de: "Umgang mit Ablenkungen I", notes: [] },
+        { no: "12", en: "Dealing with Distractions II",     cn: "处理分心（二）", de: "Umgang mit Ablenkungen II", notes: [] },
+        { no: "13", en: "Mindfulness (Sati)",               cn: "正念（Sati）", de: "Achtsamkeit (Sati)", notes: [] },
+        { no: "14", en: "Mindfulness versus Concentration", cn: "正念与专注", de: "Achtsamkeit und Konzentration", notes: [] },
+        { no: "15", en: "Meditation in Everyday Life",      cn: "日常生活中的禅修", de: "Meditation im Alltag", notes: [] },
+        { no: "16", en: "What's in It for You",             cn: "你能得到什么", de: "Was es dir bringt", notes: [] },
+        { no: "★",  en: "Afterword: The Power of Loving-Friendliness", cn: "后记：慈爱的力量", de: "Nachwort: Die Kraft der liebenden Güte", notes: [] },
       ];
 
       const store = {
@@ -160,6 +165,7 @@
               <div class="note">
                 <div class="en">${n.en || ""}</div>
                 <div class="cn">${n.cn || ""}</div>
+                ${n.de ? `<div class="de" lang="de">${n.de}${deAudio.button(n.de)}</div>` : ""}
                 ${n.page ? `<div class="page">${n.page}</div>` : ""}
               </div>`).join("")
           : `<div class="empty">No notes yet · 暂无笔记</div>`;
@@ -167,7 +173,7 @@
           <details class="chapter" data-i="${i}">
             <summary>
               <span class="ch-num">${ch.no}</span>
-              <span class="ch-title"><span class="en">${ch.en}</span><span class="cn">${ch.cn}</span></span>
+              <span class="ch-title"><span class="en">${ch.en}</span><span class="cn">${ch.cn}</span><span class="de" lang="de">${ch.de}</span></span>
               <span class="ch-count">${ch.notes.length} notes</span>
             </summary>
             <div class="notes">${notes}</div>

@@ -1,5 +1,5 @@
 // 高效能人士的七个习惯 — reading notes. The data below is plain JSON.
-// Each note: { en, zh, zhBy?: "self" (own translation), ref?: page, then: 2006 thoughts, now: current thoughts }. A line break inside text is written as \n.
+// Each note: { en, zh, zhBy?: "self" (own translation), de: German (then run ../make_de_audio.py), ref?: page, then: 2006 thoughts, now: current thoughts }. A line break inside text is written as \n.
 window.SEVEN_HABITS_NOTES = {
   "book": {
     "en": "The 7 Habits of Highly Effective People",
@@ -16,6 +16,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "Interdependence is a higher value than independence.\n—to the happy memory of my father.",
           "zh": "互赖是比独立更高的价值。\n——谨以此纪念我的父亲，愿美好的回忆长存。",
+          "de": "Gegenseitige Abhängigkeit ist ein höherer Wert als Unabhängigkeit.\n– in glücklicher Erinnerung an meinen Vater.",
           "zhBy": "self",
           "then": "",
           "now": ""
@@ -30,6 +31,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "One of the most profound learnings of my life is this: if you want to achieve your highest aspirations and overcome your greatest challenges, identify and apply the principle or natural law that governs the results you seek.",
           "zh": "我对生命的一种最深刻的感悟就是：要完成最渴望的目标，战胜最艰巨的挑战，你必须发掘并应用一些原则或自然法则，因为它们恰好左右着你苦苦期待的成功。",
+          "de": "Eine der tiefsten Einsichten meines Lebens ist diese: Wenn du deine höchsten Ziele erreichen und deine größten Herausforderungen meistern willst, dann erkenne das Prinzip oder Naturgesetz, das die gewünschten Ergebnisse bestimmt, und wende es an.",
           "ref": "中文版 第 11 页",
           "then": "",
           "now": ""
@@ -37,6 +39,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "The most common human challenges:\nFear and insecurity\n“I want it now”\nBlame and victimism\nHopelessness\nLack of life balance\n“What’s in it for me?”\nThe hunger to be understood\nConflict and differences\nPersonal stagnation",
           "zh": "人类面临的最普遍的几种挑战：\n恐惧感和不安全感\n“我现在就想得到”\n谴责和抱怨\n绝望无助\n缺乏人生平衡\n“我的定位在哪儿”\n渴望理解\n冲突和分歧\n个人的停滞不前",
+          "de": "Die häufigsten menschlichen Herausforderungen:\nAngst und Unsicherheit\n„Ich will es jetzt“\nSchuldzuweisung und Opferhaltung\nHoffnungslosigkeit\nFehlende Balance im Leben\n„Was habe ich davon?“\nDer Hunger, verstanden zu werden\nKonflikte und Unterschiede\nPersönlicher Stillstand",
           "ref": "中文版 第 12–16 页",
           "then": "what you'll get in future depends on what you're doing today. Goal, plan, execution, feedback, continual work",
           "now": ""
@@ -57,6 +60,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "We felt that if “success” were important in any area of life, it was supremely important in our role as parents. So we worked on our attitudes and behavior toward him and we tried to work on his.",
           "zh": "我们觉得，如果说人生中有哪一方面的“成功”是重要的，那么在为人父母这个角色上，它就是最最重要的。于是，我们努力改进自己对他的态度和行为，也试着去改变他的态度和行为。",
+          "de": "Wir fanden: Wenn „Erfolg“ in irgendeinem Lebensbereich wichtig war, dann vor allem in unserer Rolle als Eltern. Also arbeiteten wir an unserer Haltung und unserem Verhalten ihm gegenüber und versuchten, auch an seinem zu arbeiten.",
           "zhBy": "self",
           "then": "",
           "now": ""
@@ -64,6 +68,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "As I researched and prepared these presentations, I became particularly interested in how perceptions are formed, how they govern the way we see, and how the way we see governs how we behave.",
           "zh": "后来，在讲授有关沟通与认知的课程中，我对思维定式的形成，思维定式如何影响观点，观点又如何左右行为等问题深感兴趣。",
+          "de": "Während ich diese Vorträge recherchierte und vorbereitete, interessierte mich immer mehr, wie Wahrnehmungen entstehen, wie sie bestimmen, wie wir sehen, und wie unser Sehen bestimmt, wie wir handeln.",
           "ref": "中文版 第 28 页",
           "then": "",
           "now": ""
@@ -71,6 +76,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "Instead of trying to change him, we tried to stand apart—to separate us from him—and to sense his identity, individuality, separateness, and worth.",
           "zh": "我们不再设法改变他，转而从客观的角度去发现和了解他的特色、个性与价值。",
+          "de": "Statt ihn ändern zu wollen, versuchten wir, Abstand zu nehmen – uns von ihm zu trennen – und seine Identität, seine Individualität, seine Eigenständigkeit und seinen Wert zu spüren.",
           "ref": "中文版 第 30 页",
           "then": "",
           "now": ""
@@ -78,6 +84,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "We stopped trying to clone him in our own image or measure him against social expectations.",
           "zh": "我们不再试图把他复制成我们自己的样子，也不再用社会的期望来衡量他。",
+          "de": "Wir hörten auf, ihn nach unserem eigenen Bild klonen zu wollen oder ihn an gesellschaftlichen Erwartungen zu messen.",
           "zhBy": "self",
           "then": "",
           "now": ""
@@ -85,6 +92,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "He began to blossom, at his own pace and speed. He became outstanding as measured by standard social criteria—academically, socially and athletically—at a rapid clip, far beyond the so-called natural developmental process.",
           "zh": "他……终于以自己的速度与步调发挥出了潜能。不论在学业、运动场还是社交场合上，以一般社会标准来衡量，他的表现都是相当杰出的。这一切都发生在转念之间，远远超过了所谓的自然发展速度。",
+          "de": "Er begann aufzublühen, in seinem eigenen Tempo. Gemessen an den üblichen gesellschaftlichen Maßstäben – schulisch, sozial und sportlich – wurde er in kürzester Zeit herausragend, weit über den sogenannten natürlichen Entwicklungsverlauf hinaus.",
           "ref": "中文版 第 31 页",
           "then": "",
           "now": ""
@@ -92,6 +100,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "The instructor was using it to demonstrate clearly and eloquently that two people can see the same thing, disagree, and yet both be right. It’s not logical; it’s psychological.",
           "zh": "当年那位教授想借此说明不同的人对同一件事会有不同的看法，并且都很正确。这不属逻辑范畴，而是心理问题。",
+          "de": "Der Dozent wollte damit klar und überzeugend zeigen, dass zwei Menschen dasselbe sehen, verschiedener Meinung sein und doch beide recht haben können. Das ist keine Frage der Logik, sondern der Psychologie.",
           "ref": "中文版 第 36 页 · 少妇与老妇图",
           "then": "",
           "now": ""
@@ -99,6 +108,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "But if we want to make significant, quantum change, we need to work on our basic paradigms.",
           "zh": "……但是实质性的生活变化还是要靠思维的转换。",
+          "de": "Wenn wir aber bedeutende, sprunghafte Veränderungen erreichen wollen, müssen wir an unseren grundlegenden Paradigmen arbeiten.",
           "ref": "中文版 第 40 页",
           "then": "",
           "now": ""
@@ -106,6 +116,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "I simply made an initial judgment that I was right; she should share, and she was wrong in not doing so.",
           "zh": "我从一开始就认定了自己是对的，她应当学会分享，她的做法是错误的。",
+          "de": "Ich urteilte einfach von vornherein, dass ich recht hatte: Sie sollte teilen, und es war falsch von ihr, es nicht zu tun.",
           "ref": "中文版 第 47 页 · 女儿生日会不肯分享玩具",
           "then": "",
           "now": ""
@@ -113,6 +124,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "I could have relied on my own intrinsic strength—my understanding of sharing and of growth and my capacity to love and nurture—and allowed my daughter to make a free choice as to whether she wanted to share or not to share.",
           "zh": "如果我当年能成熟一些，就会依靠自己的力量——我自己对分享和成长的理解以及爱和养育的能力——让女儿自行决定要不要分享玩具。",
+          "de": "Ich hätte mich auf meine innere Stärke verlassen können – auf mein Verständnis vom Teilen und vom Wachsen, auf meine Fähigkeit zu lieben und zu fördern – und meiner Tochter die freie Entscheidung lassen können, ob sie teilen wollte oder nicht.",
           "ref": "中文版 第 48 页",
           "then": "",
           "now": ""
@@ -120,6 +132,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "My experience has been that there are times to teach and times not to teach. When relationships are strained and the air charged with emotion, an attempt to teach is often perceived as a form of judgment and rejection.",
           "zh": "经验告诉我，教导孩子也要因时制宜。在关系和气氛紧张的时候，教导会被视为一种评判与否定。",
+          "de": "Meine Erfahrung ist, dass es Zeiten zum Lehren gibt und Zeiten, in denen man es lassen sollte. Wenn Beziehungen angespannt sind und die Luft vor Gefühlen knistert, wird ein Belehrungsversuch oft als Urteil und Ablehnung empfunden.",
           "ref": "中文版 第 48 页",
           "then": "",
           "now": ""
@@ -127,6 +140,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "They’ve helped some, but I still don’t feel I’m living the happy, productive, peaceful life I want to live.",
           "zh": "虽然也有点帮助，但我仍然觉得无法像我希望的那样，过上快乐、高效而平和的生活。",
+          "de": "Sie haben ein wenig geholfen, aber ich habe immer noch nicht das Gefühl, das glückliche, produktive, friedvolle Leben zu führen, das ich führen möchte.",
           "ref": "中文版 第 49–50 页 · 时间管理的困扰",
           "then": "",
           "now": ""
@@ -134,6 +148,7 @@ window.SEVEN_HABITS_NOTES = {
         {
           "en": "But is there a chance that efficiency is not the answer? Is getting more things done in less time going to make a difference—or will it just increase the pace at which I react to the people and circumstances that seem to control my life?",
           "zh": "但有没有可能问题并不在于效率？以更短的时间完成更多的工作真的有用吗？抑或这只不过能让人对充塞了生活的人与环境做出更快的反应？",
+          "de": "Aber könnte es sein, dass Effizienz nicht die Antwort ist? Wird es wirklich etwas ändern, mehr Dinge in weniger Zeit zu erledigen – oder erhöht es nur das Tempo, in dem ich auf die Menschen und Umstände reagiere, die mein Leben zu beherrschen scheinen?",
           "ref": "中文版 第 50 页",
           "then": "",
           "now": ""

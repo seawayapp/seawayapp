@@ -4,7 +4,8 @@ var mainData = {
   paragraph: [
     {
       en: "That little exchange taught me something else about myself. I could be very accepting about most of the feelings the children had, but let one of them tell me something that made me angry or anxious and I’d instantly revert to my old way.",
-      cn: "这件事情让我重新反省自己。孩子的大部分感受我已经可以接受，但如果孩子们说的话让我生气或者焦虑时，我立刻恢复到了从前的自己。"
+      cn: "这件事情让我重新反省自己。孩子的大部分感受我已经可以接受，但如果孩子们说的话让我生气或者焦虑时，我立刻恢复到了从前的自己。",
+      de: "Dieser kleine Wortwechsel lehrte mich noch etwas anderes über mich selbst. Die meisten Gefühle der Kinder konnte ich gut annehmen, aber sobald eines von ihnen mir etwas sagte, das mich wütend oder ängstlich machte, fiel ich sofort in meine alte Art zurück."
     },
     {
       en: "",
